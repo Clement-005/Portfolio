@@ -423,8 +423,10 @@ def show_home():
     st.write("")
     st.markdown(
         f'<img src="data:image/jpeg;base64,{HERO_IMG_B64}" alt="Analytics dashboards on a laptop" '
-        f'style="max-width:430px;width:70%;display:block;margin:14px auto 0;border-radius:18px;'
-        f'border:1px solid rgba(255,255,255,0.42);box-shadow:0 8px 24px rgba(0,0,0,0.20);">',
+        f'style="width:100%;height:230px;object-fit:cover;object-position:center 42%;'
+        f'display:block;margin:18px auto 0;border-radius:18px;opacity:0.9;'
+        f'-webkit-mask-image:radial-gradient(135% 105% at 50% 45%, #000 48%, transparent 100%);'
+        f'mask-image:radial-gradient(135% 105% at 50% 45%, #000 48%, transparent 100%);">',
         unsafe_allow_html=True,
     )
 
