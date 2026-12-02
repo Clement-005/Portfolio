@@ -5,54 +5,57 @@ import streamlit as st
 st.set_page_config(page_title="Clement's Data Portfolio", page_icon="📊", layout="wide")
 
 # ---------------------------------------------------------------------
-# Neumorphic (soft UI) theme
+# Glassmorphism theme (frosted cards on a green gradient)
 # ---------------------------------------------------------------------
 NEU_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root{
-  --bg:#E6ECF5; --card:#EAF0F8; --sdark:#c4ccdb; --slight:#ffffff;
-  --accent:#2E6BFF; --accent2:#1D4ED8; --ink:#1B2440; --muted:#6B7793;
+  --glass:rgba(255,255,255,0.14); --glassb:rgba(255,255,255,0.30);
+  --muted:rgba(255,255,255,0.82);
 }
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"]{
-  background:var(--bg) !important;
+  background:linear-gradient(170deg,#A7C98A 0%, #6FA357 32%, #4C7E41 62%, #35632F 100%) !important;
+  background-attachment:fixed !important;
 }
 [data-testid="stHeader"]{ background:transparent !important; }
 [data-testid="stAppViewContainer"] *{ font-family:'Poppins',sans-serif; }
-h1,h2,h3,h4{ color:var(--ink) !important; font-weight:700 !important; letter-spacing:.3px; }
-p, li, span, label, [data-testid="stMarkdownContainer"]{ color:#35406A; }
+h1,h2,h3,h4{ color:#ffffff !important; font-weight:700 !important; letter-spacing:.3px; }
+p, li, span, label, [data-testid="stMarkdownContainer"]{ color:rgba(255,255,255,0.92); }
 
-/* Sidebar */
-[data-testid="stSidebar"]{ background:var(--bg) !important; border:none; }
+/* Sidebar as frosted glass */
+[data-testid="stSidebar"]{ background:transparent !important; border:none; }
 [data-testid="stSidebar"] > div{
-  background:var(--card);
-  border-radius:24px; margin:12px; padding:10px 6px;
-  box-shadow:7px 7px 16px var(--sdark), -7px -7px 16px var(--slight);
+  background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glassb); border-radius:22px; margin:12px; padding:10px 6px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.18);
 }
 
-/* Soft cards (bordered containers + metrics) */
+/* Glass cards (bordered containers + metrics) */
 [data-testid="stVerticalBlockBorderWrapper"]{
-  background:var(--card) !important; border:none !important;
-  border-radius:22px; padding:6px 4px;
-  box-shadow:8px 8px 18px var(--sdark), -8px -8px 18px var(--slight);
+  background:var(--glass) !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glassb) !important; border-radius:20px; padding:6px 4px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
 }
 [data-testid="stMetric"]{
-  background:var(--card); border-radius:18px; padding:16px 14px;
-  box-shadow:6px 6px 14px var(--sdark), -6px -6px 14px var(--slight);
+  background:var(--glass); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glassb); border-radius:16px; padding:16px 14px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
 }
-[data-testid="stMetricValue"]{ color:var(--accent) !important; font-weight:700; }
+[data-testid="stMetricValue"]{ color:#ffffff !important; font-weight:700; font-size:1.7rem !important; overflow:visible !important; white-space:normal !important; }
+[data-testid="stMetricValue"] > div{ overflow:visible !important; }
 [data-testid="stMetricLabel"] p{ color:var(--muted) !important; font-size:.8rem; }
 
-/* Buttons and link buttons -> blue gradient pills */
+/* Green gradient pill buttons */
 .stButton > button,
 [data-testid="stLinkButton"] a,
 [data-testid="stBaseButton-secondary"],
 [data-testid="stBaseButton-primary"]{
-  background:linear-gradient(135deg,#3B82F6,#1D4ED8) !important;
+  background:linear-gradient(135deg,#9CCC65,#2E7D32) !important;
   color:#ffffff !important; border:none !important; border-radius:30px !important;
   padding:.55rem 1.4rem !important; font-weight:600 !important;
-  box-shadow:0 10px 22px rgba(46,107,255,.38) !important;
+  box-shadow:0 10px 22px rgba(46,125,50,.40) !important;
   transition:transform .12s ease;
 }
 .stButton > button:hover, [data-testid="stLinkButton"] a:hover{ transform:translateY(-2px); }
@@ -61,36 +64,33 @@ p, li, span, label, [data-testid="stMarkdownContainer"]{ color:#35406A; }
   color:#ffffff !important; fill:#ffffff !important;
 }
 
-/* Images: soft rounded frame */
+/* Images: rounded glass frame */
 [data-testid="stImage"] img{
-  border-radius:20px;
-  box-shadow:8px 8px 18px var(--sdark), -8px -8px 18px var(--slight);
+  border-radius:16px; border:1px solid var(--glassb);
+  box-shadow:0 8px 24px rgba(0,0,0,0.18);
 }
 
-/* Tabs */
-[data-testid="stTabs"] [data-baseweb="tab-list"]{
-  gap:10px; background:transparent;
-}
+/* Tabs as glass */
+[data-testid="stTabs"] [data-baseweb="tab-list"]{ gap:10px; background:transparent; }
 [data-testid="stTabs"] [data-baseweb="tab"]{
-  background:var(--card); border-radius:16px; padding:6px 16px;
-  box-shadow:5px 5px 12px var(--sdark), -5px -5px 12px var(--slight);
+  background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--glassb); border-radius:14px; padding:6px 16px;
 }
-[data-testid="stTabs"] [aria-selected="true"]{
-  background:linear-gradient(135deg,#3B82F6,#1D4ED8); color:#fff !important;
-}
-[data-testid="stTabs"] [aria-selected="true"] p{ color:#fff !important; }
+[data-testid="stTabs"] [data-baseweb="tab"] p{ color:#ffffff !important; }
+[data-testid="stTabs"] [aria-selected="true"]{ background:linear-gradient(135deg,#9CCC65,#2E7D32); }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"]{ background:transparent !important; }
 
-hr{ border-color:#d4dbe8 !important; }
+hr{ border-color:rgba(255,255,255,0.30) !important; }
+
+/* info placeholders readable on glass */
+[data-testid="stAlert"]{ background:var(--glass) !important; border:1px solid var(--glassb) !important; border-radius:14px; }
+[data-testid="stAlert"] *{ color:#ffffff !important; }
 
 /* keep Material icons rendering as icons, not their ligature text */
 [data-testid="stIconMaterial"], span[data-testid="stIconMaterial"]{
   font-family:'Material Symbols Rounded','Material Symbols Outlined','Material Icons' !important;
+  color:#ffffff !important;
 }
-/* show full metric values (no clipping) */
-[data-testid="stMetricValue"]{ font-size:1.7rem !important; overflow:visible !important; white-space:normal !important; }
-[data-testid="stMetricValue"] > div{ overflow:visible !important; }
-/* blue, not red, tab underline */
-[data-testid="stTabs"] [data-baseweb="tab-highlight"]{ background:transparent !important; }
 </style>
 """
 st.markdown(NEU_CSS, unsafe_allow_html=True)
@@ -366,11 +366,15 @@ def show_project(p):
     tab_shots, tab_story, tab_tech = st.tabs(["Screenshots", "Problem → Result", "Tools & Code"])
 
     with tab_shots:
-        for path, caption in p["screenshots"]:
-            if path.startswith("http") or os.path.exists(path):
-                st.image(path, caption=caption, use_container_width=True)
-            else:
-                st.info(f"Add `{path}` to show: {caption}")
+        shots = p["screenshots"]
+        for i in range(0, len(shots), 2):          # two screenshots per row
+            cols = st.columns(2)
+            for col, (path, caption) in zip(cols, shots[i:i + 2]):
+                with col:
+                    if path.startswith("http") or os.path.exists(path):
+                        st.image(path, caption=caption, use_container_width=True)
+                    else:
+                        st.info(f"Add `{path}` to show: {caption}")
 
     with tab_story:
         st.subheader("The problem")
