@@ -431,8 +431,7 @@ st.sidebar.divider()
 st.sidebar.caption("Personal details are blurred, removed or replaced with made-up data.")
 st.sidebar.markdown(
     f'<img src="data:image/jpeg;base64,{HERO_IMG_B64}" alt="Analytics on a laptop" '
-    f'style="width:100%;height:120px;object-fit:cover;object-position:center 42%;'
-    f'display:block;margin:16px auto 0;border-radius:14px;'
+    f'style="width:100%;height:auto;display:block;margin:16px auto 0;border-radius:14px;'
     f'border:1px solid rgba(255,255,255,0.42);box-shadow:0 6px 16px rgba(0,0,0,0.18);">',
     unsafe_allow_html=True,
 )
