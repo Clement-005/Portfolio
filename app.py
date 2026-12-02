@@ -1,9 +1,100 @@
 import base64
 import os
 import streamlit as st
- 
+
 st.set_page_config(page_title="Clement's Data Portfolio", page_icon="📊", layout="wide")
- 
+
+# ---------------------------------------------------------------------
+# Neumorphic (soft UI) theme
+# ---------------------------------------------------------------------
+NEU_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#E6ECF5; --card:#EAF0F8; --sdark:#c4ccdb; --slight:#ffffff;
+  --accent:#2E6BFF; --accent2:#1D4ED8; --ink:#1B2440; --muted:#6B7793;
+}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"]{
+  background:var(--bg) !important;
+}
+[data-testid="stHeader"]{ background:transparent !important; }
+[data-testid="stAppViewContainer"] *{ font-family:'Poppins',sans-serif; }
+h1,h2,h3,h4{ color:var(--ink) !important; font-weight:700 !important; letter-spacing:.3px; }
+p, li, span, label, [data-testid="stMarkdownContainer"]{ color:#35406A; }
+
+/* Sidebar */
+[data-testid="stSidebar"]{ background:var(--bg) !important; border:none; }
+[data-testid="stSidebar"] > div{
+  background:var(--card);
+  border-radius:24px; margin:12px; padding:10px 6px;
+  box-shadow:7px 7px 16px var(--sdark), -7px -7px 16px var(--slight);
+}
+
+/* Soft cards (bordered containers + metrics) */
+[data-testid="stVerticalBlockBorderWrapper"]{
+  background:var(--card) !important; border:none !important;
+  border-radius:22px; padding:6px 4px;
+  box-shadow:8px 8px 18px var(--sdark), -8px -8px 18px var(--slight);
+}
+[data-testid="stMetric"]{
+  background:var(--card); border-radius:18px; padding:16px 14px;
+  box-shadow:6px 6px 14px var(--sdark), -6px -6px 14px var(--slight);
+}
+[data-testid="stMetricValue"]{ color:var(--accent) !important; font-weight:700; }
+[data-testid="stMetricLabel"] p{ color:var(--muted) !important; font-size:.8rem; }
+
+/* Buttons and link buttons -> blue gradient pills */
+.stButton > button,
+[data-testid="stLinkButton"] a,
+[data-testid="stBaseButton-secondary"],
+[data-testid="stBaseButton-primary"]{
+  background:linear-gradient(135deg,#3B82F6,#1D4ED8) !important;
+  color:#ffffff !important; border:none !important; border-radius:30px !important;
+  padding:.55rem 1.4rem !important; font-weight:600 !important;
+  box-shadow:0 10px 22px rgba(46,107,255,.38) !important;
+  transition:transform .12s ease;
+}
+.stButton > button:hover, [data-testid="stLinkButton"] a:hover{ transform:translateY(-2px); }
+.stButton > button *, [data-testid="stLinkButton"] a *,
+[data-testid="stBaseButton-secondary"] *, [data-testid="stBaseButton-primary"] *{
+  color:#ffffff !important; fill:#ffffff !important;
+}
+
+/* Images: soft rounded frame */
+[data-testid="stImage"] img{
+  border-radius:20px;
+  box-shadow:8px 8px 18px var(--sdark), -8px -8px 18px var(--slight);
+}
+
+/* Tabs */
+[data-testid="stTabs"] [data-baseweb="tab-list"]{
+  gap:10px; background:transparent;
+}
+[data-testid="stTabs"] [data-baseweb="tab"]{
+  background:var(--card); border-radius:16px; padding:6px 16px;
+  box-shadow:5px 5px 12px var(--sdark), -5px -5px 12px var(--slight);
+}
+[data-testid="stTabs"] [aria-selected="true"]{
+  background:linear-gradient(135deg,#3B82F6,#1D4ED8); color:#fff !important;
+}
+[data-testid="stTabs"] [aria-selected="true"] p{ color:#fff !important; }
+
+hr{ border-color:#d4dbe8 !important; }
+
+/* keep Material icons rendering as icons, not their ligature text */
+[data-testid="stIconMaterial"], span[data-testid="stIconMaterial"]{
+  font-family:'Material Symbols Rounded','Material Symbols Outlined','Material Icons' !important;
+}
+/* show full metric values (no clipping) */
+[data-testid="stMetricValue"]{ font-size:1.7rem !important; overflow:visible !important; white-space:normal !important; }
+[data-testid="stMetricValue"] > div{ overflow:visible !important; }
+/* blue, not red, tab underline */
+[data-testid="stTabs"] [data-baseweb="tab-highlight"]{ background:transparent !important; }
+</style>
+"""
+st.markdown(NEU_CSS, unsafe_allow_html=True)
+
 # =====================================================================
 # EDIT THIS SECTION: your name, intro, links and projects
 # =====================================================================
@@ -15,7 +106,7 @@ ABOUT = {
     "linkedin": "https://www.linkedin.com/in/clement-amenlemah-088b00243",
     "github": "https://github.com/Clement-005",
 }
- 
+
 PROJECTS = [
     {
         "title": "Book Launch Analytics Dashboard",
@@ -87,11 +178,42 @@ PROJECTS = [
              "Staff sign-in: each role sees different pages and fields"),
         ],
     },
+    {
+        "title": "Credit Card Default Prediction",
+        "tagline": "Machine learning model that predicts which credit card customers will default next month, from 30,000 customer records.",
+        "problem": "Lenders lose money when customers default, and missing a defaulter costs far more than a false alarm. "
+                   "The challenge is to flag risky customers early from their payment history, on data where only about one in five customers actually defaults.",
+        "approach": "Worked in Python (Jupyter) on the UCI Default of Credit Card Clients dataset of 30,000 customers. "
+                    "Cleaned the data (removed duplicates, fixed invalid education and marriage codes, handled negative and zero bills), "
+                    "then engineered behaviour features such as months delayed, worst delay, credit utilisation and repayment ratio. "
+                    "Compared five models (logistic regression, decision tree, random forest, gradient boosting and a neural network) "
+                    "using cross-validated ROC-AUC, tuned the best model with a randomised search, checked that its predicted probabilities "
+                    "were well calibrated, and set a cost-based decision threshold that weights a missed defaulter five times more than a false alarm. "
+                    "Finally ranked the drivers of default with permutation importance.",
+        "results": "The tuned gradient boosting model reached a test ROC-AUC of about 0.78 with well-calibrated probabilities, "
+                   "and at the cost-optimal threshold it caught about 77.5% of defaulters. Recent payment delay was by far the "
+                   "strongest predictor of default, ahead of credit utilisation, while demographic details mattered little.",
+        "kpis": [
+            ("Customers", "30,000"),
+            ("Default rate", "22.1%"),
+            ("Models compared", "5"),
+            ("Test ROC-AUC", "0.78"),
+            ("Defaulters caught", "77.5%"),
+        ],
+        "tools": ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter"],
+        "github": "https://github.com/Clement-005/credit-default",
+        "screenshots": [
+            ("images/default_by_delay.png", "Default rate rises sharply with the number of months a customer was late"),
+            ("images/feature_importance.png", "Most important predictors: recent payment delay dominates"),
+            ("images/calibration.png", "Predicted vs actual default rate: the model is well calibrated"),
+            ("images/cost_threshold.png", "Total cost by decision threshold, lowest around 0.15"),
+        ],
+    },
     # To add another project, copy the block above, paste it here and edit it.
 ]
 # =====================================================================
- 
- 
+
+
 # Decorative illustration shown under the Projects list on the home page
 WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
 <defs>
@@ -117,11 +239,11 @@ WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560
     <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".35"/>
   </filter>
 </defs>
- 
+
 <rect width="1200" height="560" rx="28" fill="url(#bg)"/>
 <ellipse cx="600" cy="230" rx="430" ry="230" fill="url(#glow)"/>
 <path d="M0 360 H1200 V532 a28 28 0 0 1 -28 28 H28 a28 28 0 0 1 -28 -28 Z" fill="url(#desk)"/>
- 
+
 <!-- left: chart printout -->
 <g transform="translate(70 385) rotate(-8)" filter="url(#sh)">
   <rect width="250" height="150" rx="8" fill="#E8EFFA"/>
@@ -146,7 +268,7 @@ WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560
   <rect x="300" y="470" width="110" height="50" rx="4" fill="#F28BB0" transform="rotate(-4 355 495)"/>
   <rect x="845" y="470" width="110" height="52" rx="4" fill="#F4C542" transform="rotate(5 900 496)"/>
 </g>
- 
+
 <!-- laptop screen -->
 <g filter="url(#sh)">
   <rect x="345" y="58" width="510" height="320" rx="16" fill="#0A0F24"/>
@@ -184,7 +306,7 @@ WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560
 <text x="685" y="242" fill="#A9C4F5" font-size="11" font-weight="600">Trend</text>
 <g fill="#5B9BFF" opacity=".75"><rect x="688" y="306" width="8" height="28"/><rect x="701" y="296" width="8" height="38"/><rect x="714" y="300" width="8" height="34"/><rect x="727" y="284" width="8" height="50"/><rect x="740" y="290" width="8" height="44"/><rect x="753" y="272" width="8" height="62"/><rect x="766" y="278" width="8" height="56"/><rect x="779" y="258" width="8" height="76"/><rect x="792" y="262" width="8" height="72"/></g>
 <polyline points="692,296 718,288 744,278 770,266 796,250" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
- 
+
 <!-- laptop base and keyboard -->
 <g filter="url(#sh)">
   <path d="M300 378 H900 L948 452 Q950 462 938 462 H262 Q250 462 252 452 Z" fill="url(#base)"/>
@@ -199,7 +321,7 @@ WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560
   <path d="M370 394 L366 410 M410 394 L406 410 M450 394 L447 410 M490 394 L488 410 M530 394 L529 410 M570 394 L570 410 M610 394 L611 410 M650 394 L652 410 M690 394 L693 410 M730 394 L734 410 M770 394 L775 410 M810 394 L816 410"/>
   <path d="M360 414 L356 430 M400 414 L397 430 M440 414 L438 430 M480 414 L479 430 M520 414 L520 430 M560 414 L560 430 M600 414 L601 430 M640 414 L642 430 M680 414 L683 430 M720 414 L724 430 M760 414 L765 430 M800 414 L806 430 M840 414 L847 430"/>
 </g>
- 
+
 <!-- right: coffee cup -->
 <g filter="url(#sh)">
   <path d="M960 250 H1040 L1030 360 H970 Z" fill="#EEF3FA"/>
@@ -223,33 +345,33 @@ WORKSPACE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560
   <path d="M240 488 q30 0 30 22 q0 22 -30 22" fill="none" stroke="#ECF1F8" stroke-width="9"/>
 </g>
 </svg>"""
- 
- 
+
+
 def show_project(p):
     st.title(p["title"])
     st.write(p["tagline"])
     if p.get("demo"):
         st.link_button("Open live demo", p["demo"], type="primary")
- 
+
     if p.get("kpis"):
         cols = st.columns(len(p["kpis"]))
         for col, (label, value) in zip(cols, p["kpis"]):
             col.metric(label, value)
- 
+
     video = p.get("video")
     if video and (video.startswith("http") or os.path.exists(video)):
         st.subheader("Walkthrough")
         st.video(video)
- 
+
     tab_shots, tab_story, tab_tech = st.tabs(["Screenshots", "Problem → Result", "Tools & Code"])
- 
+
     with tab_shots:
         for path, caption in p["screenshots"]:
             if path.startswith("http") or os.path.exists(path):
                 st.image(path, caption=caption, use_container_width=True)
             else:
                 st.info(f"Add `{path}` to show: {caption}")
- 
+
     with tab_story:
         st.subheader("The problem")
         st.write(p["problem"])
@@ -257,14 +379,14 @@ def show_project(p):
         st.write(p["approach"])
         st.subheader("The result")
         st.write(p["results"])
- 
+
     with tab_tech:
         st.write("**Built with:** " + ", ".join(p["tools"]))
         if p.get("demo"):
             st.link_button("Open live demo", p["demo"])
         st.link_button("View code on GitHub", p["github"])
- 
- 
+
+
 def show_home():
     st.title(ABOUT["name"])
     st.subheader(ABOUT["headline"])
@@ -272,27 +394,29 @@ def show_home():
     c1, c2 = st.columns(2)
     c1.link_button("LinkedIn", ABOUT["linkedin"])
     c2.link_button("GitHub", ABOUT["github"])
- 
+
     st.divider()
     st.subheader("Projects")
     for p in PROJECTS:
-        st.markdown(f"**{p['title']}**  \n{p['tagline']}")
-        if p.get("demo"):
-            st.link_button("Live demo", p["demo"])
- 
+        with st.container(border=True):
+            st.markdown(f"#### {p['title']}")
+            st.write(p["tagline"])
+            if p.get("demo"):
+                st.link_button("Live demo", p["demo"])
+
     st.write("")
     img = base64.b64encode(WORKSPACE_SVG.encode()).decode()
     st.markdown(f'<img src="data:image/svg+xml;base64,{img}" alt="Laptop showing data dashboards on a desk" '
                 f'style="width:100%;border-radius:16px;margin-top:8px;">', unsafe_allow_html=True)
- 
- 
+
+
 # ---------- Sidebar navigation ----------
 st.sidebar.title("Portfolio")
 pages = ["Home"] + [p["title"] for p in PROJECTS]
 choice = st.sidebar.radio("Go to", pages)
 st.sidebar.divider()
 st.sidebar.caption("Personal details are blurred, removed or replaced with made-up data.")
- 
+
 if choice == "Home":
     show_home()
 else:
