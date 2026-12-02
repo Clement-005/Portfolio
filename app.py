@@ -16,7 +16,7 @@ NEU_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root{
-  --glass:rgba(255,255,255,0.04); --glassb:rgba(255,255,255,0.42);
+  --glass:rgba(255,255,255,0.12); --glassb:rgba(255,255,255,0.45);
   --muted:rgba(255,255,255,0.82);
 }
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"]{
@@ -31,19 +31,19 @@ p, li, span, label, [data-testid="stMarkdownContainer"]{ color:rgba(255,255,255,
 /* Sidebar as frosted glass */
 [data-testid="stSidebar"]{ background:transparent !important; border:none; }
 [data-testid="stSidebar"] > div{
-  background:var(--glass); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid var(--glassb); border-radius:22px; margin:12px; padding:10px 6px;
   box-shadow:0 8px 30px rgba(0,0,0,0.18);
 }
 
 /* Glass cards (bordered containers + metrics) */
 [data-testid="stVerticalBlockBorderWrapper"]{
-  background:var(--glass) !important; backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  background:var(--glass) !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid var(--glassb) !important; border-radius:20px; padding:6px 4px;
   box-shadow:0 8px 30px rgba(0,0,0,0.15);
 }
 [data-testid="stMetric"]{
-  background:var(--glass); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid var(--glassb); border-radius:16px; padding:16px 14px;
   box-shadow:0 6px 20px rgba(0,0,0,0.15);
 }
@@ -77,7 +77,7 @@ p, li, span, label, [data-testid="stMarkdownContainer"]{ color:rgba(255,255,255,
 /* Tabs as glass */
 [data-testid="stTabs"] [data-baseweb="tab-list"]{ gap:10px; background:transparent; }
 [data-testid="stTabs"] [data-baseweb="tab"]{
-  background:var(--glass); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid var(--glassb); border-radius:14px; padding:6px 16px;
 }
 [data-testid="stTabs"] [data-baseweb="tab"] p{ color:#ffffff !important; }
@@ -423,7 +423,7 @@ def show_home():
     st.write("")
     st.markdown(
         f'<img src="data:image/jpeg;base64,{HERO_IMG_B64}" alt="Analytics dashboards on a laptop" '
-        f'style="width:100%;border-radius:16px;margin-top:8px;'
+        f'style="max-width:430px;width:70%;display:block;margin:14px auto 0;border-radius:18px;'
         f'border:1px solid rgba(255,255,255,0.42);box-shadow:0 8px 24px rgba(0,0,0,0.20);">',
         unsafe_allow_html=True,
     )
